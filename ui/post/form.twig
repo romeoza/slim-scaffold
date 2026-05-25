@@ -1,0 +1,43 @@
+{% extends 'layouts/app.twig' %}
+
+{% block title %}New Post{% endblock %}
+{% block page_title %}New Post{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-7">
+        <div class="card p-4">
+            <h5 class="mb-4">Create Post</h5>
+
+            {% if errors is defined and errors %}
+                <div class="alert alert-danger">
+                    <ul class="mb-0 ps-3">
+                        {% for err in errors %}
+                            <li>{{ err }}</li>
+                        {% endfor %}
+                    </ul>
+                </div>
+            {% endif %}
+
+            <form method="POST" action="{{ base_url() }}/posts/create">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold">Title <span class="text-danger">*</span></label>
+                    <input type="text" name="title" class="form-control"
+                           value="{{ input.title ?? '' }}" required autofocus maxlength="200">
+                </div>
+                <div class="mb-4">
+                    <label class="form-label fw-semibold">Content <span class="text-danger">*</span></label>
+                    <textarea name="content" class="form-control" rows="6"
+                              required>{{ input.content ?? '' }}</textarea>
+                </div>
+                <div class="d-flex gap-2">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="bi bi-save me-1"></i> Save Post
+                    </button>
+                    <a href="{{ base_url() }}/posts" class="btn btn-outline-secondary">Cancel</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

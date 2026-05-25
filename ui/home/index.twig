@@ -1,0 +1,45 @@
+{% extends 'layouts/app.twig' %}
+
+{% block title %}Home{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="row g-4">
+    <div class="col-12">
+        <div class="card p-4">
+            <h4 class="mb-1">Welcome, {{ user.username ?? user.email }} 👋</h4>
+            <p class="text-muted mb-0">You are logged in to <strong>{{ constant('APP_NAME') }}</strong>.</p>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <h6 class="text-muted text-uppercase fw-semibold mb-3" style="font-size:.75rem;letter-spacing:.06em">
+                <i class="bi bi-file-text me-1"></i> Demo Feature
+            </h6>
+            <p class="mb-3">
+                The <strong>Posts</strong> section demonstrates the full ADR pattern:
+                Repository → Service → Action → Twig template.
+            </p>
+            <a href="{{ base_url() }}/posts" class="btn btn-primary btn-sm">
+                <i class="bi bi-arrow-right me-1"></i> Go to Posts
+            </a>
+        </div>
+    </div>
+
+    <div class="col-md-6">
+        <div class="card p-4 h-100">
+            <h6 class="text-muted text-uppercase fw-semibold mb-3" style="font-size:.75rem;letter-spacing:.06em">
+                <i class="bi bi-info-circle me-1"></i> Getting Started
+            </h6>
+            <ul class="mb-0 ps-3 small text-muted">
+                <li>Add routes in <code>ui/routes/routes.php</code></li>
+                <li>Create Actions in <code>src/Action/</code></li>
+                <li>Create Repositories in <code>src/Repository/</code></li>
+                <li>Add migrations in <code>db/migrations/</code></li>
+                <li>Add templates in <code>ui/</code></li>
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock %}

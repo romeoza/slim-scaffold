@@ -1,0 +1,55 @@
+{% extends 'layouts/app.twig' %}
+
+{% block title %}Posts{% endblock %}
+{% block page_title %}Posts — Demo Feature{% endblock %}
+
+{% block content %}
+<div class="d-flex align-items-center justify-content-between mb-4">
+    <h5 class="mb-0">Posts</h5>
+    <a href="{{ base_url() }}/posts/create" class="btn btn-primary btn-sm">
+        <i class="bi bi-plus-lg me-1"></i> New Post
+    </a>
+</div>
+
+<div class="card">
+    <div class="card-body p-0">
+        <table class="table table-hover mb-0 datatable">
+            <thead class="table-light">
+                <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Content</th>
+                    <th>Created</th>
+                    <th class="text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for post in posts %}
+                <tr>
+                    <td class="text-muted small">{{ post.id }}</td>
+                    <td><strong>{{ post.title }}</strong></td>
+                    <td class="text-muted">{{ post.content|slice(0, 80) }}{% if post.content|length > 80 %}…{% endif %}</td>
+                    <td class="text-muted small">{{ post.created_at }}</td>
+                    <td class="text-end">
+                        <form method="POST"
+                              action="{{ base_url() }}/posts/{{ post.id }}/delete"
+                              onsubmit="return confirm('Delete this post?')"
+                              class="d-inline">
+                            <button class="btn btn-outline-danger btn-sm">
+                                <i class="bi bi-trash"></i>
+                            </button>
+                        </form>
+                    </td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="5" class="text-center text-muted py-4">
+                        No posts yet. <a href="{{ base_url() }}/posts/create">Create the first one</a>.
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</div>
+{% endblock %}

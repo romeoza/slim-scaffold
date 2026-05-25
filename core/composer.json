@@ -1,0 +1,23 @@
+{
+    "name": "romeoza/slim-scaffold-core",
+    "description": "Core ADR framework layer for Slimbase — QueryBuilder, Repository, Result, PSR-14 EventDispatcher, RequestValidator, Twig helpers.",
+    "type": "library",
+    "license": "MIT",
+    "keywords": ["slim", "adr", "repository", "query-builder", "event-dispatcher", "php-di"],
+    "homepage": "https://github.com/romeoza/slim-scaffold-core",
+    "require": {
+        "php": ">=8.1",
+        "catfan/medoo": "^2.1",
+        "slim/twig-view": "^3.2",
+        "psr/container": "^1.0 || ^2.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "Core\\": "src/",
+            "Psr\\EventDispatcher\\": "src/Psr/EventDispatcher/"
+        }
+    },
+    "config": {
+        "sort-packages": true
+    }
+}

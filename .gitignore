@@ -1,0 +1,9 @@
+/vendor/
+/.env
+/logs/*.log
+/logs/error/
+/uploads/*
+!/uploads/.gitkeep
+composer.lock
+.DS_Store
+Thumbs.db
